@@ -193,7 +193,7 @@ export const extracurriculars: Extracurricular[] = [
 
 export const stats: Stat[] = [
   { label: '2+', value: '2', suffix: 'Internships' },
-  { label: '7+', value: '8', suffix: 'Projects' },
+  { label: '10+', value: '10', suffix: 'Projects' },
   { label: '10+', value: '10', suffix: 'Technologies' },
   { label: '1+', value: '1', suffix: 'Years Experience' },
 ];
