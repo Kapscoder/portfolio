@@ -1,70 +1,102 @@
-import { GraduationCap } from 'lucide-react';
+import { GraduationCap, Calendar, MapPin, HeartHandshake, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { education, extracurriculars } from '@/data/portfolioData';
 
 export function Education() {
-  const { ref, isInView } = useScrollAnimation();
-
   return (
-    <section className="section section-max scroll-mt-navbar" id="education" ref={ref}>
-      <SectionHeading title="Education" icon={GraduationCap} />
+    <section className="section section-max scroll-mt-navbar" id="education">
+      <SectionHeading
+        title="Education"
+        subtitle="Academic foundation and campus leadership"
+        icon={GraduationCap}
+      />
 
       {/* Main Education */}
       <motion.div
-        className="card max-w-2xl mx-auto mb-12"
-        initial={{ opacity: 0, y: 30 }}
+        className="card max-w-3xl mx-auto mb-14"
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true, margin: '-100px' }}
+        transition={{ duration: 0.5 }}
+        viewport={{ once: true, margin: '-80px' }}
       >
-        <div className="flex items-start gap-4">
-          <GraduationCap className="w-12 h-12 text-accent flex-shrink-0 mt-1" />
-          <div className="flex-1">
-            <h3 className="text-2xl font-bold text-text-primary">{education.degree} in {education.branch}</h3>
-            <p className="text-accent font-semibold text-lg mt-1">{education.institution}</p>
-            <p className="text-text-secondary mt-2">{education.duration}</p>
-            <p className="text-text-secondary">{education.location}</p>
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+          <div className="flex items-start gap-4">
+            <div className="p-3 rounded-xl bg-accent/10 border border-accent/25 text-accent flex-shrink-0">
+              <GraduationCap className="w-7 h-7" />
+            </div>
+            <div>
+              <h3 className="text-xl sm:text-2xl font-bold text-text-primary">
+                {education.degree} in {education.branch}
+              </h3>
+              <p className="text-accent font-semibold text-base sm:text-lg mt-1">
+                {education.institution}
+              </p>
 
-            <div className="mt-4 pt-4 border-t border-color-border">
-              <div className="flex items-center gap-3">
-                <span className="text-text-secondary">CGPA:</span>
-                <span className="text-3xl font-bold text-accent">{education.cgpa}</span>
-                <span className="text-text-secondary">/10</span>
+              <div className="flex flex-wrap items-center gap-4 mt-3 text-xs sm:text-sm text-text-secondary">
+                <span className="inline-flex items-center gap-1.5 font-mono">
+                  <Calendar className="w-3.5 h-3.5 text-accent/80" />
+                  {education.duration}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-accent/80" />
+                  {education.location}
+                </span>
               </div>
+            </div>
+          </div>
+
+          <div className="sm:text-right bg-bg-primary/70 border border-color-border rounded-xl px-4 py-3 flex sm:flex-col items-center sm:items-end justify-between gap-2 flex-shrink-0">
+            <span className="text-xs font-mono uppercase tracking-wider text-text-muted">CGPA</span>
+            <div className="flex items-baseline gap-1">
+              <span className="font-display text-3xl font-extrabold text-gradient">
+                {education.cgpa}
+              </span>
+              <span className="text-xs text-text-muted font-mono">/ 10</span>
             </div>
           </div>
         </div>
       </motion.div>
 
       {/* Extracurriculars */}
-      <div>
-        <h3 className="text-2xl font-bold text-center mb-8 text-text-primary">Extracurricular Activities</h3>
-        <motion.div
-          className="grid md:grid-cols-2 gap-6"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, staggerChildren: 0.1 }}
-          viewport={{ once: true, margin: '-100px' }}
-        >
+      <div className="max-w-3xl mx-auto">
+        <h3 className="text-xl font-bold text-center mb-6 text-text-primary flex items-center justify-center gap-2">
+          <Sparkles className="w-4 h-4 text-accent" />
+          Extracurricular Activities
+        </h3>
+        <div className="grid md:grid-cols-2 gap-6">
           {extracurriculars.map((activity, index) => (
             <motion.div
               key={activity.title}
-              className="card"
+              className="card flex flex-col justify-between"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true, margin: '-100px' }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              viewport={{ once: true, margin: '-80px' }}
             >
-              <h4 className="text-lg font-bold text-text-primary mb-2">{activity.title}</h4>
-              <p className="text-text-secondary">{activity.description}</p>
+              <div>
+                <div className="flex items-start gap-3 mb-2">
+                  <span className="p-2 rounded-lg bg-accent-2/10 border border-accent-2/25 text-accent-2 flex-shrink-0">
+                    <HeartHandshake className="w-4 h-4" />
+                  </span>
+                  <h4 className="text-base sm:text-lg font-bold text-text-primary leading-snug">
+                    {activity.title}
+                  </h4>
+                </div>
+                <p className="text-text-secondary text-sm leading-relaxed mt-2">
+                  {activity.description}
+                </p>
+              </div>
               {activity.hours && (
-                <p className="mt-3 text-accent font-semibold">{activity.hours} service hours</p>
+                <div className="mt-4 pt-3 border-t border-color-border">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-accent/10 border border-accent/20 text-accent text-xs font-mono font-semibold">
+                    {activity.hours} service hours
+                  </span>
+                </div>
               )}
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

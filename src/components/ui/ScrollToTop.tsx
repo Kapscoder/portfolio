@@ -6,11 +6,7 @@ export function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
 
   const toggleVisibility = () => {
-    if (window.scrollY > 400) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
+    setIsVisible(window.scrollY > 400);
   };
 
   const scrollToTop = () => {
@@ -21,7 +17,7 @@ export function ScrollToTop() {
   };
 
   useEffect(() => {
-    window.addEventListener('scroll', toggleVisibility);
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
 
@@ -30,13 +26,13 @@ export function ScrollToTop() {
       {isVisible && (
         <motion.button
           onClick={scrollToTop}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 20 }}
-          className="fixed bottom-8 right-8 p-3 bg-accent hover:bg-accent-2 text-white rounded-full shadow-lg transition-all duration-300 hover:scale-110 z-40"
+          exit={{ opacity: 0, y: 16 }}
+          className="fixed bottom-6 right-6 p-3 bg-bg-card/90 backdrop-blur-md border border-accent/40 text-accent hover:bg-accent hover:text-slate-950 rounded-xl shadow-xl transition-all duration-200 hover:-translate-y-1 z-40"
           aria-label="Scroll to top"
         >
-          <ChevronUp className="w-6 h-6" />
+          <ChevronUp className="w-5 h-5" />
         </motion.button>
       )}
     </AnimatePresence>

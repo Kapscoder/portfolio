@@ -4,16 +4,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        'bg-primary': 'var(--color-bg-primary)',
-        'bg-secondary': 'var(--color-bg-secondary)',
-        'bg-card': 'var(--color-bg-card)',
-        'accent': 'var(--color-accent-primary)',
-        'accent-2': 'var(--color-accent-secondary)',
-        'text-primary': 'var(--color-text-primary)',
-        'text-muted': 'var(--color-text-secondary)',
+        'bg-primary': 'rgb(var(--color-bg-primary) / <alpha-value>)',
+        'bg-secondary': 'rgb(var(--color-bg-secondary) / <alpha-value>)',
+        'bg-card': 'rgb(var(--color-bg-card) / <alpha-value>)',
+        'bg-card-hover': 'rgb(var(--color-bg-card-hover) / <alpha-value>)',
+        'bg-elevated': 'rgb(var(--color-bg-elevated) / <alpha-value>)',
+        'accent': 'rgb(var(--color-accent-primary) / <alpha-value>)',
+        'accent-2': 'rgb(var(--color-accent-secondary) / <alpha-value>)',
+        'text-primary': 'rgb(var(--color-text-primary) / <alpha-value>)',
+        'text-secondary': 'rgb(var(--color-text-secondary) / <alpha-value>)',
+        'text-muted': 'rgb(var(--color-text-muted) / <alpha-value>)',
+        'color-border': 'var(--color-border)',
+        'border-accent': 'var(--color-border-accent)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       animation: {
         'fade-up': 'fadeUp 0.6s ease-out forwards',
