@@ -26,7 +26,7 @@ export const personalInfo: PersonalInfo = {
 };
 
 export const experiences: Experience[] = [
-    {
+  {
     id: 'bluebricks',
     role: 'Full Stack Intern',
     company: 'BlueBricks Solution',
@@ -56,7 +56,7 @@ export const experiences: Experience[] = [
     id: 'pulsegen',
     role: 'Software Development Intern',
     company: 'Pulsegen Technologies Private Limited',
-    duration: 'October 2025 – Present',
+    duration: 'October 2025 – May 2026',
     type: 'Onsite',
     isCurrent: false,
     bullets: [
