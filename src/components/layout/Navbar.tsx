@@ -77,9 +77,7 @@ export function Navbar() {
           <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-accent/20 to-accent-2/20 border border-accent/40 flex items-center justify-center font-display font-extrabold text-sm text-accent group-hover:border-accent transition-colors">
             KW
           </span>
-          <span className="hidden sm:inline font-display font-bold text-text-primary tracking-tight group-hover:text-accent transition-colors">
-            Kapil<span className="text-accent">.</span>
-          </span>
+         
         </a>
 
         {/* Desktop Navigation */}
