@@ -3,9 +3,10 @@ import { motion } from 'framer-motion';
 import { User, MapPin, Terminal } from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { personalInfo, stats } from '@/data/portfolioData';
 
-function StatCard({ value, suffix }: (typeof stats)[0]) {
+function StatCard({ value, suffix, index }: (typeof stats)[0] & { index: number }) {
   const [count, setCount] = useState(0);
   const numValue = parseInt(value, 10);
   const { ref, isInView } = useScrollAnimation();
@@ -13,35 +14,37 @@ function StatCard({ value, suffix }: (typeof stats)[0]) {
   useEffect(() => {
     if (!isInView) return;
 
-    let start = 0;
-    const increment = Math.max(1, Math.ceil(numValue / 20));
-    const interval = setInterval(() => {
-      start += increment;
-      if (start >= numValue) {
-        setCount(numValue);
-        clearInterval(interval);
-      } else {
-        setCount(start);
-      }
-    }, 35);
+    let frameId: number;
+    const duration = 900;
+    const startTime = performance.now();
 
-    return () => clearInterval(interval);
+    const tick = (now: number) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(eased * numValue));
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
   }, [isInView, numValue]);
 
   return (
-    <motion.div
+    <SpotlightCard
       ref={ref}
-      className="card text-center py-6 px-4"
+      className="text-center py-6 px-4"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45 }}
+      transition={{ duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
       viewport={{ once: true }}
     >
       <div className="stat-value font-display text-3xl sm:text-4xl font-extrabold text-gradient mb-1.5">
         {count}+
       </div>
       <div className="text-sm font-medium text-text-secondary">{suffix}</div>
-    </motion.div>
+    </SpotlightCard>
   );
 }
 
@@ -75,10 +78,11 @@ export function About() {
           className="lg:col-span-5"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.1 }}
+          whileHover={{ y: -4 }}
+          transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true, margin: '-80px' }}
         >
-          <div className="relative rounded-2xl bg-bg-card/90 border border-color-border shadow-2xl overflow-hidden">
+          <div className="relative rounded-2xl bg-bg-card/90 border border-color-border hover:border-accent/40 shadow-2xl hover:shadow-[0_20px_45px_-12px_rgba(56,189,248,0.18)] transition-all duration-300 overflow-hidden">
             {/* Window Header */}
             <div className="flex items-center justify-between px-4 py-3 bg-bg-secondary/90 border-b border-color-border">
               <div className="flex items-center gap-2">
@@ -149,8 +153,8 @@ export function About() {
         transition={{ duration: 0.55, delay: 0.15 }}
         viewport={{ once: true, margin: '-80px' }}
       >
-        {stats.map((stat) => (
-          <StatCard key={stat.label} {...stat} />
+        {stats.map((stat, index) => (
+          <StatCard key={stat.label} {...stat} index={index} />
         ))}
       </motion.div>
     </section>

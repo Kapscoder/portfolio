@@ -1,6 +1,6 @@
 import { Award, BadgeCheck } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { certifications } from '@/data/portfolioData';
 
 export function Certifications() {
@@ -14,21 +14,22 @@ export function Certifications() {
 
       <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
         {certifications.map((cert, index) => (
-          <motion.div
+          <SpotlightCard
             key={cert.title}
-            className="card overflow-hidden group"
+            spotlightColor={`${cert.issuerColor}22`}
+            className="group"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: index * 0.08 }}
+            transition={{ duration: 0.45, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
             viewport={{ once: true, margin: '-80px' }}
           >
             <div
-              className="absolute top-0 left-0 bottom-0 w-1 opacity-85"
+              className="absolute -top-6 -left-6 -bottom-6 w-1 opacity-85"
               style={{ backgroundColor: cert.issuerColor }}
             />
             <div className="flex items-start gap-4 pl-2">
               <div
-                className="p-2.5 rounded-xl border flex-shrink-0"
+                className="p-2.5 rounded-xl border flex-shrink-0 transition-transform duration-300 group-hover:scale-110"
                 style={{
                   backgroundColor: `${cert.issuerColor}18`,
                   borderColor: `${cert.issuerColor}40`,
@@ -53,7 +54,7 @@ export function Certifications() {
                 </h3>
               </div>
             </div>
-          </motion.div>
+          </SpotlightCard>
         ))}
       </div>
     </section>

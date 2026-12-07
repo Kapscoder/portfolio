@@ -1,6 +1,6 @@
 import { GraduationCap, Calendar, MapPin, HeartHandshake, Sparkles } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { education, extracurriculars } from '@/data/portfolioData';
 
 export function Education() {
@@ -13,11 +13,11 @@ export function Education() {
       />
 
       {/* Main Education */}
-      <motion.div
-        className="card max-w-3xl mx-auto mb-14"
+      <SpotlightCard
+        className="max-w-3xl mx-auto mb-14"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         viewport={{ once: true, margin: '-80px' }}
       >
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
@@ -56,7 +56,7 @@ export function Education() {
             </div>
           </div>
         </div>
-      </motion.div>
+      </SpotlightCard>
 
       {/* Extracurriculars */}
       <div className="max-w-3xl mx-auto">
@@ -66,12 +66,13 @@ export function Education() {
         </h3>
         <div className="grid md:grid-cols-2 gap-6">
           {extracurriculars.map((activity, index) => (
-            <motion.div
+            <SpotlightCard
               key={activity.title}
-              className="card flex flex-col justify-between"
+              spotlightColor="rgba(129, 140, 248, 0.16)"
+              className="flex flex-col justify-between"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
+              transition={{ duration: 0.45, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
               viewport={{ once: true, margin: '-80px' }}
             >
               <div>
@@ -94,7 +95,7 @@ export function Education() {
                   </span>
                 </div>
               )}
-            </motion.div>
+            </SpotlightCard>
           ))}
         </div>
       </div>

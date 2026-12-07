@@ -1,7 +1,7 @@
 import { Code2, Database, Layers, Terminal, Cpu, Wrench } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SkillBadge } from '@/components/ui/SkillBadge';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { skillGroups } from '@/data/portfolioData';
 import type { SkillCategory } from '@/types';
 
@@ -29,12 +29,13 @@ export function Skills() {
           const isWide = groupIndex === 1; // Frameworks & Libraries has more items
 
           return (
-            <motion.div
+            <SpotlightCard
               key={group.category}
-              className={`card flex flex-col ${isWide ? 'lg:col-span-2' : ''}`}
+              spotlightColor={`${meta.color}22`}
+              className={`flex flex-col ${isWide ? 'lg:col-span-2' : ''}`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: groupIndex * 0.06 }}
+              transition={{ duration: 0.45, delay: groupIndex * 0.06, ease: [0.22, 1, 0.36, 1] }}
               viewport={{ once: true, margin: '-60px' }}
             >
               <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-color-border">
@@ -57,11 +58,16 @@ export function Skills() {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <SkillBadge key={skill} name={skill} category={group.category} />
+                {group.skills.map((skill, skillIndex) => (
+                  <SkillBadge
+                    key={skill}
+                    name={skill}
+                    category={group.category}
+                    index={skillIndex}
+                  />
                 ))}
               </div>
-            </motion.div>
+            </SpotlightCard>
           );
         })}
       </div>

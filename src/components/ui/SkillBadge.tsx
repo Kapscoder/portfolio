@@ -1,8 +1,10 @@
+import { motion } from 'framer-motion';
 import { SkillCategory } from '@/types';
 
 interface SkillBadgeProps {
   name: string;
   category: SkillCategory;
+  index?: number;
 }
 
 const categoryStyles: Record<SkillCategory, { badge: string; dot: string }> = {
@@ -28,14 +30,20 @@ const categoryStyles: Record<SkillCategory, { badge: string; dot: string }> = {
   },
 };
 
-export function SkillBadge({ name, category }: SkillBadgeProps) {
+export function SkillBadge({ name, category, index = 0 }: SkillBadgeProps) {
   const style = categoryStyles[category];
   return (
-    <span
-      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-all duration-200 text-xs sm:text-sm font-medium ${style.badge}`}
+    <motion.span
+      initial={{ opacity: 0, scale: 0.9 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      whileHover={{ y: -2, scale: 1.04 }}
+      whileTap={{ scale: 0.96 }}
+      transition={{ duration: 0.25, delay: Math.min(index * 0.025, 0.3) }}
+      viewport={{ once: true, margin: '-40px' }}
+      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-colors duration-200 text-xs sm:text-sm font-medium cursor-default ${style.badge}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
       {name}
-    </span>
+    </motion.span>
   );
 }

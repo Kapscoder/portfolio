@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Hero } from '@/components/sections/Hero';
@@ -12,21 +13,23 @@ import { ScrollToTop } from '@/components/ui/ScrollToTop';
 
 function App() {
   return (
-    <div className="bg-bg-primary text-text-primary min-h-screen font-sans">
-      <Navbar />
-      <main className="pt-16">
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Education />
-        <Certifications />
-        <Contact />
-      </main>
-      <Footer />
-      <ScrollToTop />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="bg-bg-primary text-text-primary min-h-screen font-sans relative">
+        <Navbar />
+        <main className="pt-16">
+          <Hero />
+          <About />
+          <Experience />
+          <Projects />
+          <Skills />
+          <Education />
+          <Certifications />
+          <Contact />
+        </main>
+        <Footer />
+        <ScrollToTop />
+      </div>
+    </MotionConfig>
   );
 }
 

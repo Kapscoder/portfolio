@@ -54,7 +54,10 @@ export function Navbar() {
   }, []);
 
   return (
-    <nav
+    <motion.nav
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         scrolled
           ? 'bg-bg-primary/85 backdrop-blur-xl border-b border-color-border shadow-lg shadow-black/20'
@@ -74,10 +77,14 @@ export function Navbar() {
           className="group flex items-center gap-2.5 focus:outline-none"
           aria-label="Kapil Wavale Home"
         >
-          <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-accent/20 to-accent-2/20 border border-accent/40 flex items-center justify-center font-display font-extrabold text-sm text-accent group-hover:border-accent transition-colors">
+          <motion.span
+            whileHover={{ scale: 1.07, rotate: -4 }}
+            whileTap={{ scale: 0.94 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+            className="w-9 h-9 rounded-lg bg-gradient-to-br from-accent/20 to-accent-2/20 border border-accent/40 flex items-center justify-center font-display font-extrabold text-sm text-accent group-hover:border-accent group-hover:shadow-[0_0_16px_rgba(56,189,248,0.28)] transition-colors"
+          >
             KW
-          </span>
-         
+          </motion.span>
         </a>
 
         {/* Desktop Navigation */}
@@ -137,13 +144,16 @@ export function Navbar() {
             transition={{ duration: 0.25 }}
           >
             <div className="px-4 py-4 space-y-1.5">
-              {navLinks.map((link) => {
+              {navLinks.map((link, idx) => {
                 const Icon = link.icon;
                 const isActive = activeSection === link.id;
                 return (
-                  <a
+                  <motion.a
                     key={link.label}
                     href={link.href}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.2, delay: idx * 0.04 }}
                     className={`flex items-center gap-3 px-4 py-2.5 rounded-xl transition-colors font-medium w-full ${
                       isActive
                         ? 'bg-accent/15 text-accent border border-accent/30'
@@ -153,7 +163,7 @@ export function Navbar() {
                   >
                     <Icon className="w-4 h-4" />
                     {link.label}
-                  </a>
+                  </motion.a>
                 );
               })}
               <a
@@ -169,6 +179,6 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </motion.nav>
   );
 }

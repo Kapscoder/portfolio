@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Mail, Phone, Linkedin, Github, Copy, Check, ArrowUpRight, MessageSquare } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { personalInfo } from '@/data/portfolioData';
 
@@ -100,14 +100,34 @@ export function Contact() {
                   type="button"
                   onClick={(e) => handleCopy(e, link.label, link.value)}
                   aria-label={`Copy ${link.label}`}
-                  className="p-2 rounded-lg bg-bg-primary/80 border border-color-border text-text-muted hover:text-accent hover:border-accent/40 transition-colors flex-shrink-0"
+                  className="p-2 rounded-lg bg-bg-primary/80 border border-color-border text-text-muted hover:text-accent hover:border-accent/40 transition-colors flex-shrink-0 active:scale-90"
                   title={`Copy ${link.label}`}
                 >
-                  {isCopied ? (
-                    <Check className="w-4 h-4 text-emerald-400" />
-                  ) : (
-                    <Copy className="w-4 h-4" />
-                  )}
+                  <AnimatePresence mode="wait" initial={false}>
+                    {isCopied ? (
+                      <motion.span
+                        key="check"
+                        initial={{ scale: 0.5, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0.5, opacity: 0 }}
+                        transition={{ type: 'spring', stiffness: 450, damping: 22 }}
+                        className="block"
+                      >
+                        <Check className="w-4 h-4 text-emerald-400" />
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="copy"
+                        initial={{ scale: 0.5, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0.5, opacity: 0 }}
+                        transition={{ duration: 0.15 }}
+                        className="block"
+                      >
+                        <Copy className="w-4 h-4" />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
                 </button>
               ) : (
                 <ArrowUpRight className="w-4 h-4 text-text-muted group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0" />
