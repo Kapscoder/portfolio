@@ -14,7 +14,7 @@ import { ScrollToTop } from '@/components/ui/ScrollToTop';
 function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="bg-bg-primary text-text-primary min-h-screen font-sans relative">
+      <div className="text-text-primary min-h-screen font-sans relative">
         <Navbar />
         <main className="pt-16">
           <Hero />
